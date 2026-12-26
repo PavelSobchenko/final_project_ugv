@@ -32,7 +32,7 @@ static const camera_config_t camera_config = {
     .ledc_channel = LEDC_CHANNEL_0,
 
     .pixel_format = PIXFORMAT_RGB565, // GC2145 has no hardware JPEG
-    .frame_size = FRAMESIZE_QVGA,
+    .frame_size = FRAMESIZE_VGA,
     .fb_count = 1,
     .fb_location = CAMERA_FB_IN_PSRAM,
     .grab_mode = CAMERA_GRAB_WHEN_EMPTY,
@@ -51,7 +51,7 @@ esp_err_t camera_service_capture_jpeg(uint8_t **jpg, size_t *len) {
     camera_fb_t *fb = esp_camera_fb_get();
     if (!fb) return ESP_FAIL;
 
-    bool ok = frame2jpg(fb, 60, jpg, len);
+    bool ok = frame2jpg(fb, 80, jpg, len);
     esp_camera_fb_return(fb);
     return ok ? ESP_OK : ESP_FAIL;
 }
