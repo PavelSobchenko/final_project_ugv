@@ -1,0 +1,21 @@
+#pragma once
+
+// ESP32-S3-CAM (HW-679), RHYX M21-45 camera module (GC2145 sensor)
+#define CAM_PIN_PWDN 38
+#define CAM_PIN_RESET -1 // not connected, software reset is used
+#define CAM_PIN_XCLK 15
+#define CAM_PIN_SIOD 4
+#define CAM_PIN_SIOC 5
+
+#define CAM_PIN_VSYNC 6
+#define CAM_PIN_HREF 7
+#define CAM_PIN_PCLK 13
+
+#define CAM_PIN_D0 11
+#define CAM_PIN_D1 9
+#define CAM_PIN_D2 8
+#define CAM_PIN_D3 10
+#define CAM_PIN_D4 12
+#define CAM_PIN_D5 18
+#define CAM_PIN_D6 17
+#define CAM_PIN_D7 16

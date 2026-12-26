@@ -1,0 +1,11 @@
+file(GLOB_RECURSE app_sources "${CMAKE_CURRENT_SOURCE_DIR}/*.c")
+
+set(app_include_dirs "." "config" "routes")
+file(GLOB service_dirs LIST_DIRECTORIES true "${CMAKE_CURRENT_SOURCE_DIR}/services/*")
+foreach(dir ${service_dirs})
+    if(IS_DIRECTORY "${dir}")
+        list(APPEND app_include_dirs "${dir}")
+    endif()
+endforeach()
+
+idf_component_register(SRCS ${app_sources} INCLUDE_DIRS ${app_include_dirs})
